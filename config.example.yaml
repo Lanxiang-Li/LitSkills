@@ -1,0 +1,182 @@
+# LitSkills 配置示例。安装脚本会把它复制成 config.yaml；换机器或挪动文件夹时只改 config.yaml。
+#
+# 下面是一份跑得通的示例（衰老与免疫方向）。换成自己的领域时改三处：
+#   projects          你的课题（一个课题一个文件夹；第一次精读时技能会自动建好）
+#   daily.topics      日报的主题和关键词
+#   trends.groups     领域周报的关键词组（每组可以带 journals 期刊名单、preprint_servers 预印本服务器）
+# 再把周报打分用的标签词表 skills/paper-trends/references/tags.json 换成自己领域的词。
+
+projects:
+  - name: 跨物种免疫衰老
+    path: /path/to/我的课题/文献精读
+
+# 可选：给一个根目录，技能会把其中含有 课题.md 的子文件夹也当作课题。
+# projects_root: /path/to/所有课题
+
+# 线索池：日报跑完后，把和课题相关的候选收进课题文件夹的 线索池.md（精读了才进总表）。
+leads:
+  # 线索池从哪里取日报：daily = 本仓库的日报技能（paper-daily）；
+  # digest = 另装的 academic-digest 日报（这时还要写 digest_repo: <那个仓库的路径>，它的 out/ 每天覆盖，
+  # 所以这里每天跟在它后面拉一次，存档到 <本仓库>/archive/digest/<日期>/）。
+  source: daily
+  # 日报的哪个主题算哪个课题的线索（主题的 key 见下面 daily.topics，课题名见上面的 projects）。
+  # 没有登记的组不收。以后别的课题建了文件夹，在这里加一行即可。
+  groups:
+    G1: 跨物种免疫衰老
+  # 题目里出现这些词的直接标成“不相关”。示例里排除的是植物衰老（第一组主题里的 senescence 会把它们带进来）。
+  # 摘要里提到“植物提取物”的衰老论文不该被带走。
+  exclude_title_terms: [plant, leaf, leaves, seedling, crop, rice, wheat, maize, soybean, tomato, flower, floral, petal, nodule,
+                       拟南芥, 植物, 叶片, 作物]
+  # 题目或摘要里出现这些词的直接标成“不相关”（很专门的词，不会误伤）。
+  # 其余的先进“未判定”，由周日 20:00 的精读周总结逐条判定。
+  exclude_terms: [arabidopsis, photosynthesis, chlorophyll, postharvest, 叶绿素]
+
+# 领域进展周报（paper-trends，每周六 20:00）：按关键词检索上一周的全领域新论文，选 5 篇并做综合分析。
+# 检索式是 Europe PMC 的语法：只查题名（TITLE）和摘要（ABSTRACT），用默认字段会搜到正文里的词，噪声很大。
+trends:
+  window_days: 7          # 每期覆盖多少天
+  end_offset_days: 3      # 窗口最后一天是运行日往前第几天。新文章入库要两三天，取 3 才不会漏掉刚发表的那部分
+  batch_size: 15          # 打分时每批读多少篇摘要（一批的输出别太长，否则会被截断）
+  groups:
+    - key: immune
+      name: 免疫衰老
+      query: '(TITLE:"immune aging" OR ABSTRACT:"immune aging" OR TITLE:"immune ageing" OR ABSTRACT:"immune ageing" OR TITLE:immunosenescence OR ABSTRACT:immunosenescence OR TITLE:inflammaging OR ABSTRACT:inflammaging OR TITLE:"inflamm-ageing" OR ABSTRACT:"inflamm-ageing" OR TITLE:"immune clock" OR ABSTRACT:"immune clock" OR TITLE:"immunological clock" OR ABSTRACT:"immunological clock" OR TITLE:"T cell aging" OR ABSTRACT:"T cell aging" OR TITLE:"T cell ageing" OR ABSTRACT:"T cell ageing" OR TITLE:"aging immune system" OR ABSTRACT:"aging immune system" OR TITLE:"ageing immune system" OR ABSTRACT:"ageing immune system" OR TITLE:immunosenescent OR ABSTRACT:immunosenescent OR TITLE:"T-cell aging" OR ABSTRACT:"T-cell aging" OR TITLE:"T-cell ageing" OR ABSTRACT:"T-cell ageing" OR TITLE:"immunological aging" OR ABSTRACT:"immunological aging" OR TITLE:"immunological ageing" OR ABSTRACT:"immunological ageing")'
+    - key: cross
+      name: 跨物种衰老
+      # 同时要求出现“衰老”一类的词和“跨物种、比较、灵长类、长寿物种”一类的词。实测一周十来篇。
+      query: '((TITLE:"cross-species" OR ABSTRACT:"cross-species" OR TITLE:interspecies OR ABSTRACT:interspecies OR TITLE:"inter-species" OR ABSTRACT:"inter-species" OR TITLE:"multi-species" OR ABSTRACT:"multi-species" OR TITLE:"multiple species" OR ABSTRACT:"multiple species" OR TITLE:"across species" OR ABSTRACT:"across species" OR TITLE:"across mammals" OR ABSTRACT:"across mammals" OR TITLE:interspecific OR ABSTRACT:interspecific OR TITLE:"between species" OR ABSTRACT:"between species" OR TITLE:"comparative genomics" OR ABSTRACT:"comparative genomics" OR TITLE:"comparative transcriptomics" OR ABSTRACT:"comparative transcriptomics" OR TITLE:"non-human primate" OR ABSTRACT:"non-human primate" OR TITLE:macaque OR ABSTRACT:macaque OR TITLE:macaques OR ABSTRACT:macaques OR TITLE:phylogenetic OR ABSTRACT:phylogenetic OR TITLE:"long-lived" OR ABSTRACT:"long-lived" OR TITLE:"lifespan evolution" OR ABSTRACT:"lifespan evolution" OR TITLE:"evolution of aging" OR ABSTRACT:"evolution of aging" OR TITLE:"evolution of ageing" OR ABSTRACT:"evolution of ageing" OR TITLE:"naked mole rat" OR ABSTRACT:"naked mole rat" OR TITLE:"comparative biology" OR ABSTRACT:"comparative biology") AND (TITLE:aging OR ABSTRACT:aging OR TITLE:ageing OR ABSTRACT:ageing OR TITLE:senescence OR ABSTRACT:senescence OR TITLE:longevity OR ABSTRACT:longevity OR TITLE:lifespan OR ABSTRACT:lifespan))'
+    - key: aging
+      name: 衰老研究进展
+      # 这一组不单独检索（范围太大），只配合下面的 journals（逐本检索）和 preprint_servers。
+      query: '(TITLE:aging OR TITLE:ageing OR TITLE:senescence OR TITLE:senescent OR TITLE:senolytic OR TITLE:longevity OR TITLE:lifespan OR TITLE:healthspan OR TITLE:geroscience OR TITLE:"biological age" OR ABSTRACT:aging OR ABSTRACT:ageing OR ABSTRACT:senescence OR ABSTRACT:longevity OR ABSTRACT:lifespan OR ABSTRACT:healthspan OR ABSTRACT:"pace of aging" OR ABSTRACT:"biological age" OR ABSTRACT:senolytics OR ABSTRACT:geroprotector)'
+      # “衰老研究进展”限定在这些期刊里（近 60 天每本都有衰老相关的文章；综述类期刊 Europe PMC 里收录的是缩写名）。
+      # 想加就照格式添一行，想减就删一行。
+      journals:
+        - Nature
+        - Science
+        - Cell
+        - Nature Aging
+        - Nature Medicine
+        - Nature Immunology
+        - Nature Communications
+        - Nature Cell Biology
+        - Nature Metabolism
+        - Nature Genetics
+        - Nature Neuroscience
+        - Nature Cancer
+        - Nature Methods
+        - Nature Biomedical Engineering
+        - Nat Rev Mol Cell Biol
+        - Nat Rev Immunol
+        - Nat Rev Genet
+        - Cell Metabolism
+        - Immunity
+        - Molecular Cell
+        - Cell Stem Cell
+        - Cell Reports
+        - Cell Genomics
+        - Med
+        - Cell Reports Medicine
+        - Trends in Molecular Medicine
+        - Trends in Immunology
+        - Science Advances
+        - Science Translational Medicine
+        - Science Immunology
+        - eLife
+        - Proceedings of the National Academy of Sciences of the United States of America
+        - The EMBO Journal
+        - Nucleic Acids Research
+        - Genome Biology
+        - Genome Medicine
+        - EMBO Molecular Medicine
+        - Lancet Healthy Longev
+        - J Gerontol A Biol Sci Med Sci
+        - Aging Cell
+        - Ageing Research Reviews
+        - GeroScience
+      # 预印本只收这两个服务器的（Research Square、Preprints.org 一周的量很大但质量参差，默认不收）。
+      preprint_servers: [bioRxiv, medRxiv]
+  # 每期周报归档到这里（用户放在课题的 Ref 目录下，和“文献精读”并列）。
+  # 这个盘没挂上写不进去时，脚本会把这一期存到本仓库的 data/trends/ 并在输出里说明。
+  # 每期周报归档到哪个文件夹。留空就是本仓库的 data/trends/；也可以指到课题的文件夹里。
+  # 那个位置写不进去时，脚本会把这一期存回 data/trends/ 并在输出里说明。
+  archive_dir: ""
+
+# 每日日报（paper-daily）：按主题搜新论文（PubMed、Europe PMC 的期刊论文和预印本、arXiv），选必读和速览，推微信。
+# 同一篇论文只进一次日报（去重记录在 data/daily/state.sqlite3）。
+daily:
+  lookback_days: 2          # 每期回看几天：按入库日期，从运行日往前第 2 天到运行日当天（刚入库的也能收到）
+  arxiv_lookback_days: 4    # arXiv 入库慢一些，多看几天
+  pool_max: 30              # 候选池最多几篇
+  must_read_max: 5          # 必读最多几篇
+  quick_scan_max: 12        # 速览最多几条
+  # 目标篇数：必读 3 篇、速览 7 条、合计 10 篇。候选池里不够时按实际的数。
+  must_read_target: 3
+  quick_scan_target: 7
+  total_target: 10
+  cover_each_topic: true    # 候选池里出现的每个主题至少入选 1 篇
+  # 六个来源，都可以单独关掉：
+  #   pubmed、europepmc  期刊论文和预印本，按入库日期取（预印本被 Europe PMC 收录要晚一两天）
+  #   biorxiv、medrxiv、researchsquare  直连预印本服务器，挂出当天就能收到（在本地按主题的词表筛）
+  #   arxiv  只查下面这些分类里的（不写就是这五个），每个主题最多取 arxiv_max_results 条
+  sources: {pubmed: true, europepmc: true, biorxiv: true, medrxiv: true, researchsquare: true, arxiv: true}
+  # preprint_lookback_days: 2   # 直连的三个预印本来源回看几天（不写就和 lookback_days 一样）
+  # arxiv_categories: [cs.LG, cs.AI, q-bio.QM, q-bio.GN, q-bio.MN]
+  # arxiv_max_results: 60
+  topics:
+    - key: G1                                   # 主题的编号；上面 leads.groups 用它对应到课题
+      label: 免疫衰老 / 跨物种衰老
+      max_items: 6                              # 这个主题在候选池里最多几篇
+      terms: [immunosenescence, immunoageing, "immune aging", "immune ageing", inflammaging, "inflammation aging",
+              "T cell exhaustion", "T cell aging", "clonal hematopoiesis", "hematopoietic stem cell aging",
+              "cross-species aging", "comparative aging", "aging atlas", "primate aging", "lifespan evolution",
+              senescence, "senescent cell"]
+      arxiv: false              # 这个主题不去 arXiv 查（生物学主题在那里基本没有结果）
+      # 主题还可以设：pubmed: false / epmc: false（关掉某个源）；query、pubmed_query（自己写检索式，代替 terms）；
+      # arxiv_terms、arxiv_query（arXiv 单独的词）；preprints: false（不去 bioRxiv、medRxiv、Research Square 查）；
+      # max_selected（这个主题最多入选几篇）；allow_must_read: false（不进必读）
+      exclude: [arabidopsis, thaliana, "leaf senescence", "plant senescence", leaves, floral, flower, flowers, petals,
+                pollen, chloroplast, photosynthesis, stomata, germination, oryza, triticum, "zea mays",
+                "solanum lycopersicum", "glycine max", postharvest, crop, crops]
+    - key: G2
+      label: 扰动预测 & Perturb-seq
+      max_items: 6
+      terms: ["perturbation prediction", perturbational, "Perturb-seq", "genetic perturbation", "genetic screen",
+              "pooled screen", "CRISPR screen", "in silico perturbation", "perturbation benchmark",
+              "zero-shot perturbation", "perturbation response prediction", "drug response prediction"]
+      exclude: []
+    - key: G3
+      label: 单细胞基础模型 / 虚拟细胞
+      max_items: 6
+      terms: ["single-cell foundation model", "single-cell large language model", "virtual cell", "cell embedding",
+              "cell representation learning", "gene expression prediction", "perturbation model", "cell type annotation",
+              "deep learning single-cell", "transformer single-cell"]
+      exclude: []
+    - key: G6
+      label: AI 工具 / Agent Harness
+      max_items: 2
+      terms: ["Claude Code", Codex, "agent harness", "coding agent", "AI coding assistant"]
+      preprints: false          # AI 工具的主题不去 bioRxiv、medRxiv、Research Square 查
+      exclude: [pathogen, pathogens, pathogenic, biosecurity, biosecure, biosafety, bioweapon, bioweapons]
+
+# 无人值守的会话（日报、领域周报、周日总结）用哪份 Claude Code 设置，相当于 claude --settings <文件>。
+# 用来换模型或供应商；留空就用 Claude Code 默认登录的那个模型。这些会话会消耗所配模型的额度。
+run:
+  settings_file: ""
+  max_turns: 150
+
+# 定时任务的时间和时区（scripts/install-timers.sh 读取；不写就用默认值）。写法是 systemd 的日历格式。
+schedule:
+  timezone: Asia/Shanghai
+  daily: "*-*-* 08:00:00"          # 日报
+  leads_sync: "*-*-* 08:45:00"     # 线索池同步（等日报出完）
+  trends: "Sat *-*-* 20:00:00"     # 领域周报
+  weekly: "Sun *-*-* 20:00:00"     # 周日总结
+
+push:
+  # 目前只接了 Server酱 Turbo（文字）。图片需要公网地址，或改走企业微信应用，
+  # 见 docs/2026-12-19-design.md 第 6 节。
+  channel: serverchan
+  # 密钥文件（里面一行 SERVERCHAN_SENDKEY=你的 SendKey）。密钥只由推送脚本的 --secrets-file 载入环境；
+  # 不要把它放进本仓库，不要把内容贴进对话。
+  secrets_file: ~/.litskills/secrets.env

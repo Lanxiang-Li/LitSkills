@@ -1,0 +1,214 @@
+{
+ "ageing-clock": [
+  "衰老时钟"
+ ],
+ "aging-clock": [
+  "衰老时钟"
+ ],
+ "atac": [
+  "ATAC",
+  "染色质"
+ ],
+ "atlas": [
+  "图谱"
+ ],
+ "autophagy": [
+  "自噬"
+ ],
+ "cd4": [
+  "CD4"
+ ],
+ "cd8": [
+  "CD8"
+ ],
+ "clock": [
+  "时钟"
+ ],
+ "clocks": [
+  "时钟"
+ ],
+ "clonal": [
+  "克隆性造血"
+ ],
+ "cohort": [
+  "队列"
+ ],
+ "comparative": [
+  "比较基因组",
+  "比较转录组"
+ ],
+ "cross-species": [
+  "跨物种"
+ ],
+ "cytokine": [
+  "细胞因子"
+ ],
+ "cytokines": [
+  "细胞因子"
+ ],
+ "epigenetic": [
+  "表观遗传"
+ ],
+ "exhausted": [
+  "耗竭"
+ ],
+ "exhaustion": [
+  "耗竭"
+ ],
+ "hallmark": [
+  "标志"
+ ],
+ "hallmarks": [
+  "标志"
+ ],
+ "hematopoietic": [
+  "造血"
+ ],
+ "immunosenescence": [
+  "免疫衰老"
+ ],
+ "immunosenescent": [
+  "免疫衰老"
+ ],
+ "inflammaging": [
+  "炎症老化",
+  "炎性老化",
+  "炎症衰老"
+ ],
+ "interspecies": [
+  "跨物种",
+  "种间"
+ ],
+ "intervention": [
+  "干预"
+ ],
+ "knock-out": [
+  "敲除"
+ ],
+ "knockout": [
+  "敲除"
+ ],
+ "lifespan": [
+  "寿命"
+ ],
+ "longevity": [
+  "长寿"
+ ],
+ "macaque": [
+  "猕猴",
+  "恒河猴",
+  "食蟹猴"
+ ],
+ "macaques": [
+  "猕猴",
+  "恒河猴",
+  "食蟹猴"
+ ],
+ "methylation": [
+  "甲基化"
+ ],
+ "mitochondria": [
+  "线粒体"
+ ],
+ "mitochondrial": [
+  "线粒体"
+ ],
+ "monocyte": [
+  "单核"
+ ],
+ "monocytes": [
+  "单核"
+ ],
+ "mononuclear": [
+  "单个核",
+  "PBMC"
+ ],
+ "mtor": [
+  "营养感知"
+ ],
+ "multi-omics": [
+  "多组学"
+ ],
+ "multi-species": [
+  "多物种"
+ ],
+ "multiomics": [
+  "多组学"
+ ],
+ "naive": [
+  "初始"
+ ],
+ "neutrophils": [
+  "中性粒"
+ ],
+ "overexpression": [
+  "过表达"
+ ],
+ "pbmc": [
+  "单个核"
+ ],
+ "perturb-seq": [
+  "Perturb"
+ ],
+ "primate": [
+  "灵长类"
+ ],
+ "primates": [
+  "灵长类"
+ ],
+ "proteomic": [
+  "蛋白组"
+ ],
+ "proteomics": [
+  "蛋白组"
+ ],
+ "reprogramming": [
+  "重编程"
+ ],
+ "rna-seq": [
+  "转录组"
+ ],
+ "scrna-seq": [
+  "单细胞"
+ ],
+ "senescence-associated": [
+  "衰老相关"
+ ],
+ "senolytic": [
+  "衰老细胞清除",
+  "senolytic"
+ ],
+ "senolytics": [
+  "衰老细胞清除",
+  "senolytic"
+ ],
+ "single-cell": [
+  "单细胞"
+ ],
+ "spatial": [
+  "空间转录组"
+ ],
+ "supercentenarian": [
+  "百岁"
+ ],
+ "t-cell": [
+  "T 细胞",
+  "T细胞"
+ ],
+ "t-cells": [
+  "T 细胞",
+  "T细胞"
+ ],
+ "telomere": [
+  "端粒"
+ ],
+ "telomeres": [
+  "端粒"
+ ],
+ "transcriptome": [
+  "转录组"
+ ],
+ "transcriptomic": [
+  "转录组"
+ ]
+}
