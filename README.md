@@ -19,9 +19,9 @@
 
 需要：
 
+- **一个大模型 agent**。现成接好的入口是 [Claude Code](https://docs.claude.com/en/docs/claude-code/setup) 命令行（背后不一定是 Claude 的模型，见下面的“换别的模型”）；没有 Claude Code、用自己的 agent 的，看 [docs/own-agent.md](docs/own-agent.md)
 - Linux（定时任务依赖 systemd 用户会话；没有的话只能在对话里手动用）
 - Python 3.8 以上，加 `pip install pyyaml`
-- [Claude Code](https://docs.claude.com/en/docs/claude-code/setup) 命令行，并已登录（这套技能以 Claude Code 技能的形式运行）
 - 推微信要用 [Server酱 Turbo](https://sct.ftqq.com) 的 SendKey（免费版每天 5 条）
 
 精读 PDF 另外用到：`poppler-utils`（`pdftotext`、`pdftoppm`、`pdfinfo`）、Chrome 或 Chromium、`pip install pillow`。
@@ -32,7 +32,7 @@ cd LitSkills
 bash install.sh --with-timers
 ```
 
-`install.sh` 会检查依赖、由示例生成 `config.yaml`、把五个技能链接到 `~/.claude/skills/`、生成密钥文件的模板、安装定时任务。加 `--codex` 会同时链接到 Codex；`--uninstall` 卸载（`config.yaml` 和数据保留）。
+`install.sh` 会检查依赖、由示例生成 `config.yaml`、把五个技能链接到 `~/.claude/skills/`、生成密钥文件的模板、安装定时任务。加 `--codex` 会同时链接到 Codex 的技能目录（没有实测）；`--uninstall` 卸载（`config.yaml` 和数据保留）。
 
 装完可以运行 `bash scripts/selftest.sh` 自检：它会逐项报告依赖、配置、技能链接、各脚本能否启动、定时任务装没装。
 
@@ -101,6 +101,12 @@ bash install.sh --with-timers
 | 共用 | `skills/_shared/lit.py` | 配置、Europe PMC 检索、微信发送 |
 | | `scripts/run.sh` | 无人值守入口 |
 | | `scripts/install-timers.sh` | 安装、更新、卸载定时任务 |
+
+## 换别的模型、用自己的 agent
+
+- **换模型**：Claude Code 只是入口，模型可以换。在 `config.yaml` 的 `run.settings_file` 里指一份 Claude Code 的设置文件，定时任务就用它背后的模型。模型要能读图、能写长篇中文。
+- **用自己的 agent**：脚本、数据文件和哪个 agent 无关，可以直接复用；每个技能的 `SKILL.md` 是给大模型看的操作手册，交给你的模型照做即可，需要自己写的只有一个“让模型照着手册干活”的入口。步骤、需要的工具和要注意的地方见 [docs/own-agent.md](docs/own-agent.md)。
+- **实测范围**：只在 Claude Code 命令行上测过（背后用过 Claude 和 GLM 两种模型）。Codex 和别的 agent 没有实测。
 
 ## 按自己的领域改
 
